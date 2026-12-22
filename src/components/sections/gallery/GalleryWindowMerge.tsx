@@ -15,29 +15,29 @@ const CASA_BRISA_ROOMS: RoomPoint[] = [
     id: "living",
     title: "Living Pavilion",
     description: "Double-height minimalist pavilion with floor-to-ceiling glass looking toward the pool terrace.",
-    imageSrc: "photo://modern luxury architectural villa interior wide living room",
-    imageAlt: "Casa Brisa wide interior living room",
+    imageSrc: "https://img.b2bpic.net/free-photo/3d-rendering-loft-scandinavian-living-room-with-working-table-bookshelf_105762-2141.jpg",
+    imageAlt: "3d rendering loft scandinavian living room with working table and bookshelf",
   },
   {
     id: "kitchen",
     title: "Kitchen & Dining",
     description: "Custom oak joinery with integrated marble surfaces and recessed architectural lighting.",
-    imageSrc: "photo://modern architectural kitchen interior wood marble minimal",
-    imageAlt: "Casa Brisa kitchen detail",
+    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-kitchen-interior-design_23-2150976617.jpg",
+    imageAlt: "Beautiful kitchen interior design",
   },
   {
     id: "detail",
     title: "Material Detail",
     description: "Raw stone textures paired with warm timber and micro-cement floors.",
-    imageSrc: "photo://modern architectural interior detail wood stone minimal",
-    imageAlt: "Casa Brisa interior material detail",
+    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-macro-wood-concept_23-2148780472.jpg",
+    imageAlt: "Beautiful macro wood concept",
   },
   {
     id: "poolside",
     title: "Pool Terrace",
     description: "Seamless indoor-outdoor flow opening directly onto the reflected water pool.",
-    imageSrc: "photo://modern architectural house poolside terrace",
-    imageAlt: "Casa Brisa pool terrace",
+    imageSrc: "https://img.b2bpic.net/free-photo/modern-villa-with-pool-stunning-architecture_23-2151974384.jpg",
+    imageAlt: "Modern villa with a pool and stunning architecture.",
   },
 ];
 
@@ -106,8 +106,8 @@ export default function GalleryWindowMerge() {
           {/* Main Wide Interior Image */}
           <div className="lg:col-span-8 relative group overflow-hidden bg-[#EFECE4]">
             <Media
-              src="photo://modern luxury architectural villa interior wide living room"
-              alt="Casa Brisa wide interior living space"
+              src="https://img.b2bpic.net/free-photo/pillow-sofa_1203-3063.jpg"
+              alt="Pillow on sofa"
               className="w-full aspect-[16/10] object-cover transition-transform duration-700 group-hover:scale-[1.02]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80" />
@@ -136,8 +136,8 @@ export default function GalleryWindowMerge() {
           <div className="lg:col-span-4 flex flex-col space-y-6">
             <div className="relative group overflow-hidden bg-[#EFECE4]">
               <Media
-                src="photo://modern architectural interior detail wood stone minimal"
-                alt="Casa Brisa architectural material detail"
+                src="https://img.b2bpic.net/free-photo/close-up-minimalist-fireplace-sofa_23-2148238607.jpg"
+                alt="Close-up minimalist fireplace and sofa"
                 className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-[1.02]"
               />
               <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity" />
