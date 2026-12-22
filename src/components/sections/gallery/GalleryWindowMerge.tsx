@@ -209,7 +209,7 @@ export default function GalleryWindowMerge() {
             <div className="relative aspect-video bg-black flex items-center justify-center">
               <video
                 ref={videoRef}
-                src="video://cinematic architectural luxury home tour"
+                src="https://videos.pexels.com/video-files/12595926/12595926-hd_1280_720_30fps.mp4"
                 controls
                 autoPlay
                 playsInline
