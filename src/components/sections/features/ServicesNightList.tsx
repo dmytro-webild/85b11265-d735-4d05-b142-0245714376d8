@@ -13,22 +13,22 @@ const SERVICES: ServiceItem[] = [
     num: "01",
     title: "Property films.",
     description: "A guided walkthrough from the front door through the home, plus vertical edits for social media.",
-    imageSrc: "photo://modern architectural luxury home doorway entryway film shot",
-    imageAlt: "Property film walkthrough example",
+    imageSrc: "https://img.b2bpic.net/free-photo/modern-styled-entryway_23-2150695933.jpg",
+    imageAlt: "Modern styled entryway",
   },
   {
     num: "02",
     title: "Interactive tours.",
     description: "Buyers choose rooms from a floor plan, move between floors and explore simulated daylight.",
-    imageSrc: "photo://modern architectural floorplan 3d room overview interior",
-    imageAlt: "Interactive 3D tour preview",
+    imageSrc: "https://img.b2bpic.net/free-photo/view-3d-house-model_23-2150761160.jpg",
+    imageAlt: "View of 3d house model",
   },
   {
     num: "03",
     title: "Branded property websites.",
     description: "Bring the film, enhanced photos, agent details and showing inquiries together on one page.",
-    imageSrc: "photo://luxury real estate digital tablet property website showcase",
-    imageAlt: "Branded property website showcase",
+    imageSrc: "https://img.b2bpic.net/free-photo/japanese-man-showing-digital-tablet-screen-outside-his-sh_53876-98079.jpg",
+    imageAlt: "Japanese man showing a digital tablet screen outside his sh",
   },
 ];
 
