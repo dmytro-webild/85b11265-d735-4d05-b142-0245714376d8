@@ -1,21 +1,15 @@
 import { useState } from "react";
 import { useSiteForm } from "@/components/kit/submitForm";
-import { Mail, CheckCircle2, AlertCircle } from "lucide-react";
+import { Mail, CheckCircle2, AlertCircle, ShieldCheck } from "lucide-react";
 
 export default function ContactPlumForm() {
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [selectedService, setSelectedService] = useState<string>("Cinematic Property Films");
   const form = useSiteForm();
 
-  const toggleService = (service: string) => {
-    setSelectedServices((prev) =>
-      prev.includes(service) ? prev.filter((s) => s !== service) : [...prev, service]
-    );
-  };
-
   const mailtoLink = `mailto:sebz@elephdigital.com?subject=${encodeURIComponent(
-    "Aperture House - Quote Inquiry"
+    "Aperture House - Free Preview Request"
   )}&body=${encodeURIComponent(
-    "Hello Aperture House Team,\n\nI would like to request a quote for an upcoming property listing.\n\nName:\nBrokerage:\nListing Link:\nTarget Launch Date:\nServices Needed:\nNotes:"
+    "Hello Aperture House Team,\n\nI would like to request a complimentary cinematic preview for my property listing.\n\nFull Name:\nBusiness Email:\nProperty Listing URL or Address:\nService of Interest:\nOptional Message:"
   )}`;
 
   return (
@@ -25,13 +19,13 @@ export default function ContactPlumForm() {
           {/* Section Header */}
           <div className="text-center space-y-4">
             <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C5A572]">
-              Inquiries & Proposals
+              Complimentary Assessment & Preview
             </span>
             <h2 className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl font-light tracking-tight text-[#F7F5EF]">
-              What&apos;s your next listing?
+              Let&apos;s Bring Your Listing to Life.
             </h2>
             <p className="text-sm sm:text-base text-[#F7F5EF]/80 font-light max-w-lg mx-auto">
-              Tell us about your property. We will review your plans and prepare a custom visualization quote for your team.
+              Submit your property details for a complimentary project assessment and personalized cinematic preview.
             </p>
           </div>
 
@@ -41,18 +35,18 @@ export default function ContactPlumForm() {
               <div className="text-center py-12 space-y-4 animate-fadeIn">
                 <CheckCircle2 className="w-16 h-16 text-[#C5A572] mx-auto" />
                 <h3 className="font-[family-name:var(--font-heading)] text-3xl font-light text-[#F7F5EF]">
-                  Inquiry Received
+                  Preview Request Received
                 </h3>
                 <p className="text-sm text-[#F7F5EF]/80 max-w-md mx-auto leading-relaxed">
-                  Thank you. Your listing details have been delivered to our team at{" "}
-                  <strong className="text-[#C5A572]">sebz@elephdigital.com</strong>. We will respond within 24 hours.
+                  Thank you. Your property details have been delivered to our team at{" "}
+                  <strong className="text-[#C5A572]">sebz@elephdigital.com</strong>. We will review your listing and follow up within 24 hours.
                 </p>
               </div>
             ) : (
               <form onSubmit={form.onSubmit} className="space-y-6">
                 {form.honeypot}
 
-                {/* Name & Email (Required) */}
+                {/* 1. Full Name & 2. Business Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2 text-left">
                     <label htmlFor="name" className="block text-xs uppercase tracking-[0.15em] text-[#C5A572] font-semibold">
@@ -70,7 +64,7 @@ export default function ContactPlumForm() {
 
                   <div className="space-y-2 text-left">
                     <label htmlFor="email" className="block text-xs uppercase tracking-[0.15em] text-[#C5A572] font-semibold">
-                      Email Address *
+                      Business Email *
                     </label>
                     <input
                       id="email"
@@ -83,56 +77,41 @@ export default function ContactPlumForm() {
                   </div>
                 </div>
 
-                {/* Brokerage & Listing Link (Optional) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div className="space-y-2 text-left">
-                    <label htmlFor="brokerage" className="block text-xs uppercase tracking-[0.15em] text-[#F7F5EF]/70">
-                      Brokerage (Optional)
-                    </label>
-                    <input
-                      id="brokerage"
-                      name="brokerage"
-                      type="text"
-                      placeholder="e.g. Compass / Gibson Sotheby's"
-                      className="w-full px-4 py-3 bg-[#102B24] border border-[#C5A572]/30 rounded text-sm text-[#F7F5EF] placeholder-[#F7F5EF]/40 focus:outline-none focus:border-[#C5A572] transition-colors"
-                    />
-                  </div>
-
-                  <div className="space-y-2 text-left">
-                    <label htmlFor="listing_link" className="block text-xs uppercase tracking-[0.15em] text-[#F7F5EF]/70">
-                      Listing Link or Address (Optional)
-                    </label>
-                    <input
-                      id="listing_link"
-                      name="listing_link"
-                      type="text"
-                      placeholder="e.g. Beacon St, Boston MA"
-                      className="w-full px-4 py-3 bg-[#102B24] border border-[#C5A572]/30 rounded text-sm text-[#F7F5EF] placeholder-[#F7F5EF]/40 focus:outline-none focus:border-[#C5A572] transition-colors"
-                    />
-                  </div>
+                {/* 3. Property Listing URL or Address */}
+                <div className="space-y-2 text-left">
+                  <label htmlFor="listing_url_address" className="block text-xs uppercase tracking-[0.15em] text-[#C5A572] font-semibold">
+                    Property Listing URL or Address
+                  </label>
+                  <input
+                    id="listing_url_address"
+                    name="listing_url_address"
+                    type="text"
+                    placeholder="e.g. https://listing-url.com or 100 Beacon St, Boston MA"
+                    className="w-full px-4 py-3 bg-[#102B24] border border-[#C5A572]/30 rounded text-sm text-[#F7F5EF] placeholder-[#F7F5EF]/40 focus:outline-none focus:border-[#C5A572] transition-colors"
+                  />
                 </div>
 
-                {/* Services Checkboxes (Optional) */}
+                {/* 4. Service of Interest */}
                 <div className="space-y-3 text-left">
-                  <span className="block text-xs uppercase tracking-[0.15em] text-[#F7F5EF]/70">
-                    Services Needed (Optional)
-                  </span>
-                  <input type="hidden" name="services" value={selectedServices.join(", ")} />
+                  <label className="block text-xs uppercase tracking-[0.15em] text-[#C5A572] font-semibold">
+                    Service of Interest
+                  </label>
+                  <input type="hidden" name="service_of_interest" value={selectedService} />
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {[
-                      "Property films",
-                      "Interactive tours",
-                      "Branded property websites",
+                      "Cinematic Property Films",
+                      "Interactive 3D Tours",
+                      "Branded Property Websites",
                     ].map((service) => {
-                      const active = selectedServices.includes(service);
+                      const active = selectedService === service;
                       return (
                         <button
                           key={service}
                           type="button"
-                          onClick={() => toggleService(service)}
+                          onClick={() => setSelectedService(service)}
                           className={`p-3 text-left border rounded text-xs transition-all ${
                             active
-                              ? "bg-[#C5A572] text-[#102B24] border-[#C5A572] font-semibold"
+                              ? "bg-[#C5A572] text-[#102B24] border-[#C5A572] font-semibold shadow-md"
                               : "bg-[#102B24] text-[#F7F5EF]/80 border-[#C5A572]/30 hover:border-[#C5A572]"
                           }`}
                         >
@@ -143,33 +122,18 @@ export default function ContactPlumForm() {
                   </div>
                 </div>
 
-                {/* Launch Date & Notes (Optional) */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                  <div className="space-y-2 text-left sm:col-span-1">
-                    <label htmlFor="launch_date" className="block text-xs uppercase tracking-[0.15em] text-[#F7F5EF]/70">
-                      Target Launch Date
-                    </label>
-                    <input
-                      id="launch_date"
-                      name="launch_date"
-                      type="text"
-                      placeholder="e.g. Late Spring"
-                      className="w-full px-4 py-3 bg-[#102B24] border border-[#C5A572]/30 rounded text-sm text-[#F7F5EF] placeholder-[#F7F5EF]/40 focus:outline-none focus:border-[#C5A572] transition-colors"
-                    />
-                  </div>
-
-                  <div className="space-y-2 text-left sm:col-span-2">
-                    <label htmlFor="notes" className="block text-xs uppercase tracking-[0.15em] text-[#F7F5EF]/70">
-                      Listing Notes / Special Requirements
-                    </label>
-                    <textarea
-                      id="notes"
-                      name="notes"
-                      rows={2}
-                      placeholder="Any specific architectural details or features to highlight..."
-                      className="w-full px-4 py-3 bg-[#102B24] border border-[#C5A572]/30 rounded text-sm text-[#F7F5EF] placeholder-[#F7F5EF]/40 focus:outline-none focus:border-[#C5A572] transition-colors resize-none"
-                    />
-                  </div>
+                {/* 5. Optional Message */}
+                <div className="space-y-2 text-left">
+                  <label htmlFor="message" className="block text-xs uppercase tracking-[0.15em] text-[#F7F5EF]/70">
+                    Optional Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={3}
+                    placeholder="Any specific property details or notes you'd like us to consider..."
+                    className="w-full px-4 py-3 bg-[#102B24] border border-[#C5A572]/30 rounded text-sm text-[#F7F5EF] placeholder-[#F7F5EF]/40 focus:outline-none focus:border-[#C5A572] transition-colors resize-none"
+                  />
                 </div>
 
                 {/* Error / Disconnected Fallback Notice */}
@@ -193,23 +157,20 @@ export default function ContactPlumForm() {
                   </div>
                 )}
 
-                {/* Submit Button */}
-                <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                {/* Submission & Payment Reassurance */}
+                <div className="pt-4 flex flex-col items-center space-y-4">
                   <button
                     type="submit"
                     disabled={form.sending}
-                    className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#C5A572] text-[#102B24] text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#F7F5EF] transition-all disabled:opacity-50"
+                    className="w-full sm:w-auto px-10 py-4 rounded-full bg-[#C5A572] text-[#102B24] text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] hover:bg-[#F7F5EF] transition-all disabled:opacity-50 shadow-lg"
                   >
-                    {form.sending ? "Sending inquiry..." : "Request my quote"}
+                    {form.sending ? "Submitting request..." : "Request My Free Preview"}
                   </button>
 
-                  <a
-                    href={mailtoLink}
-                    className="text-xs text-[#C5A572] hover:underline flex items-center gap-1 opacity-80 hover:opacity-100"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    <span>Or email sebz@elephdigital.com</span>
-                  </a>
+                  <div className="flex items-center justify-center gap-1.5 text-xs text-[#F7F5EF]/70">
+                    <ShieldCheck className="w-4 h-4 text-[#C5A572]" />
+                    <span>No payment required. Submitting a request does not commit you to any paid service.</span>
+                  </div>
                 </div>
               </form>
             )}

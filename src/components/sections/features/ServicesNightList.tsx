@@ -86,7 +86,7 @@ export default function ServicesNightList() {
             href="#contact"
             className="px-6 py-3 rounded-full bg-[#C5A572] text-[#102B24] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#F7F5EF] transition-colors shrink-0"
           >
-            Request a quote
+            Request a Preview
           </a>
         </div>
       </div>

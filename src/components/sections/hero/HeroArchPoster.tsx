@@ -55,7 +55,7 @@ export default function HeroArchPoster({
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-base sm:text-lg md:text-xl text-[#F7F5EF]/85 font-light leading-relaxed max-w-xl"
           >
-            We turn listing photos and floor plans into cinematic films and interactive 3D tours buyers can explore at their own pace.
+            Transform your property listings into cinematic films and interactive 3D experiences that buyers can explore from anywhere.
           </motion.p>
 
           <motion.div
@@ -65,16 +65,16 @@ export default function HeroArchPoster({
             className="pt-4 flex flex-wrap items-center gap-4"
           >
             <a
-              href="#work"
+              href="#contact"
               className="px-7 py-3.5 rounded-full bg-[#C5A572] text-[#102B24] font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] hover:bg-[#F7F5EF] transition-all duration-300 shadow-lg"
             >
-              Watch the film
+              Request a Free Preview
             </a>
             <a
-              href="#contact"
+              href="#work"
               className="px-7 py-3.5 rounded-full border border-[#F7F5EF]/60 text-[#F7F5EF] font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] hover:border-[#C5A572] hover:text-[#C5A572] transition-all duration-300"
             >
-              Request a quote
+              Watch the Film
             </a>
           </motion.div>
         </div>

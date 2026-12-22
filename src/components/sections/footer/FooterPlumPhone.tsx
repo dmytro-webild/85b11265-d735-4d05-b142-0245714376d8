@@ -31,7 +31,7 @@ export default function FooterPlumPhone() {
               Process
             </a>
             <a href="#contact" className="text-[#F7F5EF]/80 hover:text-[#C5A572] transition-colors">
-              Request a quote
+              Request a Preview
             </a>
           </nav>
         </div>

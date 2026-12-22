@@ -16,7 +16,7 @@ const DEFAULT_ITEMS: Testimonial[] = [
   { quote: "We came for three nights and stayed for a week. It felt like a house, not a hotel.", name: "Clara Weiss", role: "Guest from Vienna" },
 ];
 
-const Quote = ({ item, reduce }: { item: Testimonial; reduce: boolean }) => {
+const RequestAPreview = ({ item, reduce }: { item: Testimonial; reduce: boolean }) => {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const opacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
@@ -61,7 +61,7 @@ const TestimonialPhotoQuote = ({
       </div>
       <div className="relative -mt-[100svh]">
         {items.map((item, i) => (
-          <Quote key={i} item={item} reduce={reduce} />
+          <RequestAPreview key={i} item={item} reduce={reduce} />
         ))}
       </div>
       <div aria-hidden="true" className="h-svh" />
