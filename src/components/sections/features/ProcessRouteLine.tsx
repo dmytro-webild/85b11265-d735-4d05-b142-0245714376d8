@@ -34,7 +34,7 @@ const PROCESS_STEPS: ProcessStep[] = [
   {
     num: "04",
     title: "Receive the finished assets",
-    description: "Download 4K property walkthrough films, vertical social edits, and your interactive 3D tour link.",
+    description: "Download high-definition cinematic property films, vertical social edits, and your interactive 3D tour link.",
     imageSrc: "https://img.b2bpic.net/free-photo/close-up-cad-engineer-using-tablet-app-office-upgrade-turbine-boosting-power-output_482257-132905.jpg",
     imageAlt: "Close up of cad engineer using tablet app in office to upgrade turbine boosting power output",
   },

@@ -56,7 +56,7 @@ export default function Header() {
             href="#contact"
             className="px-5 py-2.5 rounded-full border border-[#C5A572] text-[#C5A572] hover:bg-[#C5A572] hover:text-[#102B24] text-xs font-semibold uppercase tracking-[0.18em] transition-all duration-300"
           >
-            Request a quote
+            Request a Preview
           </a>
         </nav>
 
@@ -66,7 +66,7 @@ export default function Header() {
             href="#contact"
             className="px-3 py-1.5 rounded-full border border-[#C5A572] text-[#C5A572] text-[10px] font-semibold uppercase tracking-wider"
           >
-            Quote
+            Request a Preview
           </a>
           <button
             type="button"
@@ -98,7 +98,7 @@ export default function Header() {
               onClick={() => setMobileOpen(false)}
               className="inline-block self-start mt-4 px-6 py-3 rounded-full border border-[#C5A572] text-[#C5A572] text-xs font-semibold uppercase tracking-[0.18em]"
             >
-              Request a quote
+              Request a Preview
             </a>
           </nav>
           <div className="mt-auto pt-8 border-t border-white/10 text-xs opacity-60">
