@@ -40,8 +40,8 @@ export default function FooterPlumPhone() {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F7F5EF]/60">
           <div className="flex items-center space-x-2">
             <Mail className="w-4 h-4 text-[#C5A572]" />
-            <a href="mailto:sebz@elephdigital.com" className="hover:text-[#C5A572] transition-colors">
-              sebz@elephdigital.com
+            <a href="mailto:aperturehouse3d@gmail.com" className="hover:text-[#C5A572] transition-colors">
+              aperturehouse3d@gmail.com
             </a>
           </div>
 

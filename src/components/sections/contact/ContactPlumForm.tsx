@@ -6,7 +6,7 @@ export default function ContactPlumForm() {
   const [selectedService, setSelectedService] = useState<string>("Cinematic Property Films");
   const form = useSiteForm();
 
-  const mailtoLink = `mailto:sebz@elephdigital.com?subject=${encodeURIComponent(
+  const mailtoLink = `mailto:aperturehouse3d@gmail.com?subject=${encodeURIComponent(
     "Aperture House - Free Preview Request"
   )}&body=${encodeURIComponent(
     "Hello Aperture House Team,\n\nI would like to request a complimentary cinematic preview for my property listing.\n\nFull Name:\nBusiness Email:\nProperty Listing URL or Address:\nService of Interest:\nOptional Message:"
@@ -39,7 +39,7 @@ export default function ContactPlumForm() {
                 </h3>
                 <p className="text-sm text-[#F7F5EF]/80 max-w-md mx-auto leading-relaxed">
                   Thank you. Your property details have been delivered to our team at{" "}
-                  <strong className="text-[#C5A572]">sebz@elephdigital.com</strong>. We will review your listing and follow up within 24 hours.
+                  <strong className="text-[#C5A572]">aperturehouse3d@gmail.com</strong>. We will review your listing and follow up within 24 hours.
                 </p>
               </div>
             ) : (
@@ -145,14 +145,14 @@ export default function ContactPlumForm() {
                     </div>
                     <p>
                       In preview mode or if disconnected, your inquiry can be sent directly via email to{" "}
-                      <strong className="underline">sebz@elephdigital.com</strong>.
+                      <strong className="underline">aperturehouse3d@gmail.com</strong>.
                     </p>
                     <a
                       href={mailtoLink}
                       className="inline-flex items-center gap-2 px-4 py-2 mt-1 rounded bg-[#C5A572] text-[#102B24] font-semibold uppercase tracking-wider text-[11px] hover:bg-white transition-colors"
                     >
                       <Mail className="w-3.5 h-3.5" />
-                      Open Email Draft (sebz@elephdigital.com)
+                      Open Email Draft (aperturehouse3d@gmail.com)
                     </a>
                   </div>
                 )}
