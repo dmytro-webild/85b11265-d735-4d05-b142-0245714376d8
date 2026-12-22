@@ -103,7 +103,7 @@ export default function Header() {
           </nav>
           <div className="mt-auto pt-8 border-t border-white/10 text-xs opacity-60">
             <p>Boston Real Estate Visualization Studio</p>
-            <p className="mt-1">sebz@elephdigital.com</p>
+            <p className="mt-1">aperturehouse3d@gmail.com</p>
           </div>
         </div>
       )}
