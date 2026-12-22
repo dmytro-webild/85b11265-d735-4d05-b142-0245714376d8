@@ -41,7 +41,7 @@ export default function HomePage() {
           items={[
             {
               title: "Living pavilion",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-interior-with-wood-paneling-large-windows_23-2152016398.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-interior-with-wood-paneling-large-windows_23-2152016398.jpg?_wi=1",
               imageAlt: "modern room with wood paneling"
             },
             {
@@ -85,13 +85,13 @@ export default function HomePage() {
             {
               title: "Interactive tours",
               description: "Buyers choose rooms from a floor plan, move between floors and explore simulated daylight.",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-interior-with-wood-paneling-large-windows_23-2152016398.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-interior-with-wood-paneling-large-windows_23-2152016398.jpg?_wi=2",
               imageAlt: "modern room with wood paneling"
             },
             {
               title: "Branded property websites",
               description: "Bring the film, enhanced photos, agent details and showing inquiries together on one page.",
-              imageSrc: "https://img.b2bpic.net/free-photo/creative-fengshui-practice-arrangement_23-2149135750.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/creative-fengshui-practice-arrangement_23-2149135750.jpg?_wi=1",
               imageAlt: "decorative items on a table"
             }
           ]}
@@ -232,7 +232,7 @@ export default function HomePage() {
           note="Editorial real estate visualizer"
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-interior-with-wood-paneling-large-windows_23-2152016398.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-interior-with-wood-paneling-large-windows_23-2152016398.jpg?_wi=3",
               imageAlt: "modern room with wood paneling"
             },
             {
@@ -257,7 +257,7 @@ export default function HomePage() {
               role: "Brokerage Director, Boston"
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/creative-fengshui-practice-arrangement_23-2149135750.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/creative-fengshui-practice-arrangement_23-2149135750.jpg?_wi=2"
           imageAlt="decorative items on a table"
           ariaLabel="Client feedback"
         />
