@@ -7,8 +7,8 @@ type HeroArchPosterProps = {
 };
 
 export default function HeroArchPoster({
-  imageSrc = "photo://modern luxury architectural house poolside at dusk",
-  imageAlt = "Casa Brisa modern luxury architectural villa poolside at dusk",
+  imageSrc = "https://img.b2bpic.net/free-photo/3d-house-model-with-modern-architecture_23-2151004062.jpg",
+  imageAlt = "3d house model with modern architecture",
 }: HeroArchPosterProps) {
   return (
     <section id="hero" className="relative min-h-svh w-full flex items-center text-white overflow-hidden bg-[#102B24]">
