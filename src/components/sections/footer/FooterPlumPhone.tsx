@@ -1,116 +1,62 @@
-import { motion, useReducedMotion } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { ArrowUp, Mail } from "lucide-react";
 
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-type FooterLink = { text: string; href: string };
-type FooterColumn = { title: string; links: FooterLink[] };
-
-type FooterPlumPhoneProps = {
-  phone?: string;
-  email?: string;
-  address?: string[];
-  columns?: FooterColumn[];
-  legal?: string;
-  brand?: string;
-  logoSrc?: string;
-  toTopText?: string;
-  ariaLabel?: string;
-  className?: string;
-};
-
-const defaultColumns: FooterColumn[] = [
-  { title: "Stay", links: [{ text: "Rooms", href: "#rooms" }, { text: "Spa", href: "#spa" }, { text: "Restaurant", href: "#restaurant" }] },
-  { title: "Visit", links: [{ text: "Getting here", href: "#contact" }, { text: "Gift cards", href: "#contact" }] },
-  { title: "Follow", links: [{ text: "Instagram", href: "#" }, { text: "Newsletter", href: "#" }] },
-];
-
-const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
-
-const FooterPlumPhone = ({
-  phone = "+34 938 11 42 00",
-  email = "stay@villasolenne.es",
-  address = ["Passeig de la Ribera 42", "08870 Sitges, Spain"],
-  columns = defaultColumns,
-  legal = "Villa Solenne. All rights reserved.",
-  brand = "Villa Solenne",
-  logoSrc,
-  toTopText = "To top",
-  ariaLabel,
-  className,
-}: FooterPlumPhoneProps) => {
-  const reduce = useReducedMotion();
-  const toTop = () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+export default function FooterPlumPhone() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
-    <footer
-      aria-label={ariaLabel ?? `${brand} contact`}
-      className={cn("relative z-10 bg-deep pt-[var(--section-space)] pb-[clamp(1.5rem,3vw,2.5rem)] text-deep-foreground", className)}
-    >
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
-        {logoSrc ? (
-          <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[2.75rem] w-auto max-w-[14rem] object-contain" />
-        ) : (
-          <>
-            <svg aria-hidden="true" viewBox="0 0 40 40" className="h-10 w-10 text-current">
-              <path d="M20 4 V36 M4 20 H36 M8.7 8.7 L31.3 31.3 M31.3 8.7 L8.7 31.3" stroke="currentColor" strokeWidth={1} strokeLinecap="round" fill="none" />
-              <circle cx="20" cy="20" r="3" stroke="currentColor" strokeWidth={1} fill="none" />
-            </svg>
-            <p className="mt-6 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-70">{brand}</p>
-          </>
-        )}
-        <motion.div initial={reduce ? false : "hidden"} whileInView="show" viewport={{ once: true, amount: 0.3 }} className="mt-[clamp(2rem,5vw,4rem)] overflow-hidden pb-[0.06em]">
-          <motion.a
-            href={`tel:${phone.replace(/[^\d+]/g, "")}`}
-            variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE_OUT } } }}
-            className="block text-balance text-[length:min(var(--text-display),11vw)] uppercase leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
-          >
-            {phone}
-          </motion.a>
-        </motion.div>
-        {email && (
-          <a href={`mailto:${email}`} className="btn-link mt-[clamp(1.5rem,3vw,2.5rem)] [overflow-wrap:anywhere]">
-            {email}
-          </a>
-        )}
-        {address.length > 0 && (
-          <div className="mt-6 flex flex-col gap-1">
-            {address.map((line, index) => (
-              <p key={index} className="text-[length:var(--text-small)] leading-[1.5] opacity-80">
-                {line}
-              </p>
-            ))}
+    <footer id="footer" className="py-12 bg-[#0B1E19] text-[#F7F5EF] border-t border-[#C5A572]/20">
+      <div className="w-[var(--container)] mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-[#C5A572]/15">
+          {/* Brand & Studio Location */}
+          <div className="space-y-2">
+            <h3 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl font-light tracking-[0.15em] uppercase text-[#F7F5EF]">
+              Aperture House
+            </h3>
+            <p className="text-xs uppercase tracking-[0.2em] text-[#C5A572]">
+              Boston Real Estate Visualization Studio · Boston, MA
+            </p>
           </div>
-        )}
-      </div>
 
-      <div className="mx-auto mt-[var(--section-space)] w-[var(--container)] border-t border-deep-foreground/20 pt-[clamp(1.5rem,3vw,2.5rem)]">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          {columns.length > 0 && (
-            <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-8 lg:flex lg:gap-[clamp(2rem,5vw,5rem)]">
-              {columns.map((column, index) => (
-                <nav key={index} aria-label={column.title} className="flex min-w-0 flex-col gap-3">
-                  <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-60">{column.title}</p>
-                  {column.links.map((link, linkIndex) => (
-                    <a key={linkIndex} href={link.href} className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] [overflow-wrap:anywhere]">
-                      {link.text}
-                    </a>
-                  ))}
-                </nav>
-              ))}
-            </div>
-          )}
-          <div className="flex flex-col items-start gap-4 lg:items-end">
-            <button type="button" onClick={toTop} className="btn-link">
-              {toTopText}
-            </button>
-            {legal && <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-60">{legal}</p>}
+          {/* Quick Links */}
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6 text-xs uppercase tracking-[0.18em]">
+            <a href="#work" className="text-[#F7F5EF]/80 hover:text-[#C5A572] transition-colors">
+              Work
+            </a>
+            <a href="#services" className="text-[#F7F5EF]/80 hover:text-[#C5A572] transition-colors">
+              Services
+            </a>
+            <a href="#process" className="text-[#F7F5EF]/80 hover:text-[#C5A572] transition-colors">
+              Process
+            </a>
+            <a href="#contact" className="text-[#F7F5EF]/80 hover:text-[#C5A572] transition-colors">
+              Request a quote
+            </a>
+          </nav>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F7F5EF]/60">
+          <div className="flex items-center space-x-2">
+            <Mail className="w-4 h-4 text-[#C5A572]" />
+            <a href="mailto:sebz@elephdigital.com" className="hover:text-[#C5A572] transition-colors">
+              sebz@elephdigital.com
+            </a>
           </div>
+
+          <p>&copy; {new Date().getFullYear()} Aperture House. All rights reserved.</p>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-[#C5A572] hover:text-[#F7F5EF] transition-colors"
+          >
+            <span>Back to top</span>
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </footer>
   );
-};
-
-export default FooterPlumPhone;
+}
