@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Instrument+Serif&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -10,15 +9,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #102b24;
-  --primary-cta-text: #f7f5ef;
-  --secondary-cta: #9bb9b1;
-  --secondary-cta-text: #1b1b1b;
-  --background-accent: #c5a572;
+  --primary-cta: #102B24;
+  --primary-cta-text: #F7F5EF;
+  --secondary-cta: #C5A572;
+  --secondary-cta-text: #1B1B1B;
+  --background-accent: #C5A572;
 
-  --background: #f7f5ef;
-  --foreground: #1b1b1b;
-  --card: #ebe9e4;
+  --background: #F7F5EF;
+  --foreground: #1B1B1B;
+  --card: #EFECE4;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -26,40 +25,39 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #ebe9e4;
-  --muted-foreground: #434241;
+  --muted: #E8E5DC;
+  --muted-foreground: #555555;
   --accent: var(--background-accent);
-  --accent-foreground: #1b1b1b;
-  --deep: #c5a572;
-  --deep-foreground: #1f1d19;
+  --accent-foreground: #1B1B1B;
+  --deep: #102B24;
+  --deep-foreground: #F7F5EF;
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
-  --border: #c9c7c2;
-  --input: #c9c7c2;
+  --border: #D6D2C4;
+  --input: #D6D2C4;
   --ring: var(--primary-cta);
 
-  --font-heading: "Instrument Serif", "Bodoni 72", Didot, Georgia, serif;
-  --font-body: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-label: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
-  --heading-weight: 400;
-  --heading-tracking: -0.02em;
-  --heading-leading: 0.88;
-  --text-display: clamp(3.75rem, 1.2rem + 10.6vw, 11rem);
-  --text-h1: clamp(3rem, 1rem + 7.2vw, 7.5rem);
-  --text-h2: clamp(1.875rem, 1.3rem + 2.6vw, 3.5rem);
-  --text-h3: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", sans-serif;
+  --font-label: "Manrope", sans-serif;
+  --heading-weight: 500;
+  --heading-tracking: -0.01em;
+  --heading-leading: 1.05;
+  --text-display: clamp(3.25rem, 1.5rem + 7vw, 7.5rem);
+  --text-h1: clamp(2.5rem, 1.2rem + 5vw, 5rem);
+  --text-h2: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
+  --text-h3: clamp(1.25rem, 1rem + 0.8vw, 2rem);
   --text-body-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
   --text-body: 1rem;
   --text-small: 0.875rem;
   --text-label: 0.75rem;
-  --label-tracking: 0.2em;
+  --label-tracking: 0.15em;
   --label-case: uppercase;
 
-  --gutter: clamp(1rem, 0.25rem + 3.2vw, 3rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 4rem);
   --max-w: 1280px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
-  --section-space: clamp(5rem, 3.6rem + 5.6vw, 9rem);
+  --section-space: clamp(4.5rem, 3.5rem + 5vw, 8.5rem);
   --gap: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
   --grid-columns: 12;
 
@@ -74,7 +72,6 @@
   --dur-base: 0.8s;
   --dur-slow: 1.2s;
   --reveal-distance: 2rem;
-
 }
 
 @theme inline {
@@ -103,7 +100,6 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-label);
   --font-serif: var(--font-heading);
-  --font-script: var(--font-script);
 
   --radius-sm: var(--radius);
   --radius-md: var(--radius);
@@ -118,28 +114,25 @@
   }
 
   ::selection {
-    background: var(--deep);
-    color: var(--deep-foreground);
+    background: var(--accent);
+    color: var(--foreground);
   }
 
   body {
     margin: 0;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Manrope", sans-serif;
     font-weight: 400;
-    font-stretch: 112%;
     letter-spacing: 0;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Instrument Serif", "Bodoni 72", Didot, Georgia, serif;
+    font-family: "Cormorant Garamond", Georgia, serif;
     font-weight: var(--heading-weight);
-    font-stretch: 100%;
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
-    text-transform: uppercase;
   }
 }
 
